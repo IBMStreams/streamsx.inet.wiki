@@ -14,10 +14,12 @@ This page gives a high-level description of how the operators in this toolkit wi
 InetSource will be disallowed in a consistent region.   It pulls state from an external source, and there is no way to replay that state.  
 
 ### HTTPGetStream
+HTTPGetStream will be disallowed in a consistent region. 
 
 ### HTTPGetXMLContent
 
 ### HTTPPost
+HTTPPost cannot be placed at the start of a consistent region. It has no internal state and therefore does not implement the state handling API
 
 ### HTTPTupleInjection
 
