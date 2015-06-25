@@ -45,9 +45,9 @@ Import `client_test.crt` into a trust store, this makes the Jetty server trust a
 
 `keytool -import -alias client1 -file client_test.crt -keystore truststore.jks`
 
-Export the certificate as PKCS12 to allow a browser (e.g. Chrome or Firefox) to use it for client authentication
+For **testing** export the certificate as PKCS12 to allow a browser (e.g. Chrome or Firefox) to use it for client authentication
 
-`keytool -importkeystore -srckeystore client.jks -destkeystore dan.p12 -deststoretype PKCS12 -destkeypass PASSWORD`
+`keytool -importkeystore -srckeystore client.jks -alias client -destkeystore dan.p12 -deststoretype PKCS12 -destkeypass PASSWORD`
 
 Use the settings/options -> advanced -> certificates in your browser to add the `.p12` file.
 
