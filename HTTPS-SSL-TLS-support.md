@@ -4,7 +4,12 @@ The operators now support HTTPS using Java keystores for the server certificate 
 ### HTTPS Setup
 This page generically covers setting up Jetty: [http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html](http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html)
 
-Up to the _Configuring SslContextFactory_ section is applicable for the operators, namely one must create a certificate for the Jetty server to use, and then put into a Java key store.
+* * Up to the _Configuring SslContextFactory_ section is applicable for the operators, namely one must create a certificate for the Jetty server to use, and then put into a Java key store.
+* * For **testing**, the section _Generating Keys and Certificates with JDK's keytool_ describes how to create a self-signed certificate using this command from your Java install:
+
+`keytool -keystore keystore -alias jetty -genkey -keyalg RSA`
+
+***
 
 Configuring the Jetty server for HTTPS is through operator configuration. The operators are configured to use a certificate from a Java key store. Specifying a certificate enables HTTPS, using TLSv1.2, TLSv1.1 or TLSv1.0. A certificate is specified using these parameters:
 * `port` - Port for HTTPS, defaults to **8080**.
@@ -55,4 +60,3 @@ Then when connecting to the Jetty server running in the operators, your browser 
 ## Useful References
 * [Useful keytool commands](https://www.sslshopper.com/article-most-common-java-keytool-keystore-commands.html)
 * [Configuring Jetty for SSL](http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html)
-
