@@ -41,7 +41,7 @@ Export the certificate to `client_test.crt`
 
 `keytool -export -alias client -file client_test.crt -keystore client.jks`
 
-Import `client_test.crt` into a trust store, this makes the Jetty server trust any client that can present the certificate.
+Import `client_test.crt` into a trust store, this makes the Jetty server trust any client that can present the certificate. `truststore.jks` is the trust store the operator will use, through the `trustStore` parameter.
 
 `keytool -import -alias client1 -file client_test.crt -keystore truststore.jks`
 
