@@ -53,9 +53,46 @@ Use the settings/options -> advanced -> certificates in your browser to add the 
 
 Then when connecting to the Jetty server running in the operators, your browser should ask you which certificate you want to use to authenticate.
 
+### Example SPL code
+
+`HTTPJSONInjection` that feeds into `HTTPTupleView`.  `application/json` content that is POSTed to the inject URL is visible on the viewing URLS.
+
+    composite Main {
+      graph
+      stream<rstring jsonString> JS = com.ibm.streamsx.inet.rest::HTTPJSONInjection() {
+      param
+        // matches the alias passed to keytool
+        certificateAlias: "jetty";
+
+        // Path to your trust store
+        keyStore: "/home/streamsadmin/keys/keystore";
+        keyStorePassword: "dan1234";
+
+        // Remove these two parameters if client authentication is not required
+        // Path to your trust store
+        trustStore: "/home/streamsadmin/keys/truststore.jks";
+        trustStorePassword: "dan5678";
+     }
+     
+     () as TV = com.ibm.streamsx.inet.rest::HTTPTupleView(JS) {
+        window JS: sliding, count(10);
+        param
+         // matches the alias passed to keytool
+         certificateAlias: "jetty";
+
+         // Path to your key store
+         keyStore: "/home/streamsadmin/keys/keystore";
+         keyStorePassword: "dan1234";
+
+         // Remove these two parameters if client authentication is not required
+         // Path to your trust store
+         trustStore: "/home/streamsadmin/keys/truststore.jks";
+         trustStorePassword: "dan5678";
+       }
+    }
 
 
-
+***
 
 ## Useful References
 * [Useful keytool commands](https://www.sslshopper.com/article-most-common-java-keytool-keystore-commands.html)
