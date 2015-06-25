@@ -39,7 +39,7 @@ Create a client key store with a client certificate
 
 Export the certificate to `client_test.crt`
 
-`keytool -export -alias client -file client_test.crt -keystore client`
+`keytool -export -alias client -file client_test.crt -keystore client.jks`
 
 Import `client_test.crt` into a trust store, this makes the Jetty server trust any client that can present the certificate.
 
