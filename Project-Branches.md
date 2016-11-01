@@ -3,5 +3,6 @@ We followed the guidelines as documented here. https://github.com/IBMStreams/adm
 Current Branches:
 
 - Master - Target for next official release for Inet v2.5.0
-- v.2.0.0 - targeted for FP for Streams 4.0.0, 4.0.1, 4.1 and 4.2
+- v2.0.0 - targeted for FP for Streams 4.0.0, 4.0.1, 4.1 and 4.2
+- v2.1.x - targeted for FP for Streams 4.2.1 - globalization work
 - streams_3.2.1 - targeted for Streams 3.2.1.x
