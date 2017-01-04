@@ -23,4 +23,20 @@ Commons use cases for an single invocation of the operator.
 * Connection configuration (authentication, retries, timeouts etc.) is driven by operator parameters and/or application configurations
 * JSON support will be the default and primary focus.
 * Multiple common authentication schemes will be supported (e.g. BASIC, certificate, ...).
-* Lessons learnt from existing operators will be applied (e.g. extra headers).
+* Lessons learnt from existing operators will be applied (e.g. extra headers, and look at existing issues requesting new functionality).
+
+## Scenarios
+Scenarios that should be implemented to demonstrate the operator is ready for purpose and simple to use:
+* Automatically update Bluemix Secure Gateway destination for invocation of `HTTPTupleView`, so that upon relocation after failure clients continue to access the `HTTPTupleView` web-site correctly.
+* Build Streams applications that uses Bluemix services:
+ * Weather ?
+ * Twitter ?
+
+## Code
+I'll create a WIP pull request with an initial version of the operator that can be used as starting point. it can be iterated over to produce the final operator based upon an agile style process.
+* Initial starting version supports GET,PUT,POST with no output port, or error handling, and authentication only through extra-headers.
+* At some point we may want to create a feature branch for this operator or just develop in master with the understanding its api may change as it is developed. Ie. master would not be released with a version of the operator until it is in an acceptable state.
+* Eventually `HTTPPost` would be deprecated or re-implemented to be a restricted version of `HTTPRequest`.
+
+
+
