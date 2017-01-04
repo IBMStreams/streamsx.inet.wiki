@@ -20,6 +20,11 @@ Commons use cases for an single invocation of the operator.
 * Operator makes an HTTP(S) Request for each tuple arriving on its input port.
 * HTTP response becomes an output tuple on an optional output port or an optional error port(?).
 * Details of the specific request may be fixed or come from the input tuple (e.g. URL may be fixed but the method may be an attribute in the tuple, or both URL and method can come from the attribute)
+* A substitution mechanism for the URL would be good, e.g. the value of input attribute `team` replaces `${team}` in the URL, exact syntax TBD, may look at Apache HTTP Server URL rewriting:
+```
+ param
+    fixedUrl: "http://api.example.com/scores/${team}"
+```
 * Connection configuration (authentication, retries, timeouts etc.) is driven by operator parameters and/or application configurations
 * JSON support will be the default and primary focus.
 * Multiple common authentication schemes will be supported (e.g. BASIC, certificate, ...).
