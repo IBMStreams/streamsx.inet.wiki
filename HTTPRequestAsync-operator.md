@@ -6,9 +6,6 @@ A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELET
 * Current operators/native functions support HTTP requests in synchronous manner only.
 * Streaming pipelines as well as other streams applications are required to perform HTTP/REST calls to external services (such as alerting or activating external systems) and yet, avoid back pressure. 
 
-# Use cases
-
-
 # Functionality concepts
 * The asynchronous call approach can make HTTP/REST requests possible without blocking the thread. The responses will be handled as callbacks, in asynchronous manner when they arrive.
 
@@ -25,7 +22,7 @@ param
     // body should be aligned with content type see next param
     contentType : json;
     // the proposed types are: json, xml, urlencoded,html, plain (text)
-    connectionTimeout : 10.0;
+    timeout : 10.0;
     // set an overall timeout for HTTP requests
 output
     body = Body(),        //response body as rstring
@@ -36,4 +33,3 @@ output
 ```
 * All output tuple's attributes will be auto completed by the same input tuple attribute names
 * Automatic follow redirection will be supported
-* 
