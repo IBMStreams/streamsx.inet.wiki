@@ -19,11 +19,21 @@ A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELET
 * The operator will provide an output section to allow output manipulations
 ```
 param
-    url: "http://api.example.com/scores/" + team
-    // url can be any expression (team - attribute of an input tuple)
+    url : "http://httpbin.org/" + action ;
+    // url can be any expression (action is an attribute of an input tuple)
+    body : '{"key" : "value"}' ;
+    // body should be aligned with content type see next param
+    contentType : json;
+    // the proposed types are: json, xml, urlencoded,html, plain (text)
+    connectionTimeout : 10.0;
+    // set an overall timeout for HTTP requests
+output
+    body = Body(),        //response body as rstring
+    headers = Headers(),  //response headers as map<rstring,rstring>
+    message = Message(),  //response message as rstring
+    status = Status();    //response HTTP code as uint16
+
 ```
+* All output tuple's attributes will be auto completed by the same input tuple attribute names
+* Automatic follow redirection will be supported
 * 
-    Connection configuration (authentication, retries, timeouts etc.) is driven by operator parameters and/or application configurations
-    JSON support will be the default and primary focus.
-    Multiple common authentication schemes will be supported (e.g. BASIC, certificate, ...).
-    Lessons learnt from existing operators will be applied (e.g. extra headers, and look at existing issues requesting new functionality).
