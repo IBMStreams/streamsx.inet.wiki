@@ -18,9 +18,9 @@ A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELET
 * When the response arrives, it will call the callback with the response parameters (including the input tuple data)
 * The operator will provide an output section to allow output manipulations
 
-`param`
-    `url: "http://api.example.com/scores/" + team`
-    `// url can be any expression (team - attribute of an input tuple)`
+`param
+    url: "http://api.example.com/scores/" + team
+    // url can be any expression (team - attribute of an input tuple)`
 
 * 
     Connection configuration (authentication, retries, timeouts etc.) is driven by operator parameters and/or application configurations
