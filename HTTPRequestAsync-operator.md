@@ -21,16 +21,16 @@ param
     method : GET ;
     //valid methods are GET, POST, PUT, DELETE, HEAD
     body : '{"key" : "value"}' ;
-    // body should be aligned with content type see next param
+    // body should be aligned with content type 
     headers : '{"Connection" : "close"}' ;
     // HTTP request header key values
     contentType : json ;
-    // the proposed types are: json, xml, urlencoded,html, plain (text)
+    // the proposed types are: json, xml, urlencoded,html, plain (text) 
     timeout : 10.0;
     // set an overall timeout for HTTP requests
 
 output
-    body = Body(),        //response body as rstring
+    body = Body(),        //response body as rstring 
     headers = Headers(),  //response headers as map<rstring,rstring>
     message = Message(),  //response message as rstring
     status = Status();    //response HTTP code as uint16
