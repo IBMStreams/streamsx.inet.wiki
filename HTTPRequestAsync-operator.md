@@ -18,12 +18,17 @@ A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELET
 param
     url : "http://httpbin.org/" + action ;
     // url can be any expression (action is an attribute of an input tuple)
+    method : GET ;
+    //valid methods are GET, POST, PUT, DELETE, HEAD
     body : '{"key" : "value"}' ;
     // body should be aligned with content type see next param
-    contentType : json;
+    headers : '{"Connection" : "close"}' ;
+    // HTTP request header key values
+    contentType : json ;
     // the proposed types are: json, xml, urlencoded,html, plain (text)
     timeout : 10.0;
     // set an overall timeout for HTTP requests
+
 output
     body = Body(),        //response body as rstring
     headers = Headers(),  //response headers as map<rstring,rstring>
