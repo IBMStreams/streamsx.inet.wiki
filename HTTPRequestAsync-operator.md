@@ -48,5 +48,5 @@ output
 # Error Handling:
 There is an optional error output port 
 * The error output port allows any input attribute to be included (auto completed), additionally the error "message" and "status" 
-* Assignments: no output section
+* Assignments: no output section is available for error output port
 
