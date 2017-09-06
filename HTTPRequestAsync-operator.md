@@ -43,8 +43,10 @@ output
 
 # Output port schema:
 * All output tuple's attributes will be auto completed by the same input tuple attribute names
+* Additionally, custom output functions can be used to set the output tuple with the Http response fields
 
 # Error Handling:
 There is an optional error output port 
-* The error output port allows any input attribute to be included, additionally the error "message" and "status" 
+* The error output port allows any input attribute to be included (auto completed), additionally the error "message" and "status" 
+* Assignments: no output section
 
