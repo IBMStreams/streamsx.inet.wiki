@@ -1,15 +1,15 @@
 # HTTPRequestAsync operator proposal
 # Goal
-A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELETE, etc.) and is designed to work well with HTTP(S) REST services in asynchronous manner.
+A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELETE, HEAD) and is designed to work well with HTTP(S) (REST) services in asynchronous manner.
 
 # Issues
-* Current operators/native functions support HTTP requests in synchronous manner only.
-* Streaming pipelines as well as other streams applications are required to perform HTTP/REST calls to external services (such as alerting or activating external systems) and yet, avoid back pressure. 
+* Current native functions support HTTP requests in synchronous manner only.
+* Streaming pipelines as well as other streams applications are required to perform HTTP/REST calls to external services (such as alerting / getting updated models from WML) and yet, avoid back pressure. 
 
 # Functionality concepts
 * The asynchronous call approach can make HTTP/REST requests possible without blocking the thread. The responses will be handled as callbacks, in asynchronous manner when they arrive.
 
-* Operator makes an HTTP(S) request for each tuple arriving on its input port.
+* The Operator makes an HTTP(S) request for each tuple arriving on its input port.
 * The request is placed on a queue(s) and the calling thread is released
 * Each queue has a working thread that sends out the HTTP request with a callback to handle the response, keeping the input tuple data.
 * When the response arrives, it will call the callback with the response parameters (including the input tuple data)
@@ -17,17 +17,21 @@ A new operator that supports all HTTP 1.1 request methods (GET, POST, PUT, DELET
 ```
 param
     url : "http://httpbin.org/" + action ;
-    // url can be any expression (action is an attribute of an input tuple)
+    // url can be any expression (in this example the action is an attribute of an input tuple)
     method : GET ;
     //valid methods are GET, POST, PUT, DELETE, HEAD
     body : '{"key" : "value"}' ;
-    // body should be aligned with content type 
-    headers : '{"Connection" : "close"}' ;
+    // body should be aligned with content type parameter
+    headers : {"Connection" : "close"} ;
     // HTTP request header key values
     contentType : json ;
-    // the proposed types are: json, xml, urlencoded,html, plain (text) 
+    // the supported types are: json, xml, urlencoded,html, plain (text) 
     timeout : 10.0;
     // set an overall timeout for HTTP requests
+    userAgent : "IBM Streaming Pipeline";
+    // specifies the caller user agent 
+    workerQueues : 1;
+    // specifies the number of worker queues required (the default is 1)
 
 output
     body = Body(),        //response body as rstring 
@@ -36,5 +40,11 @@ output
     status = Status();    //response HTTP code as uint16
 
 ```
+
+# Output port schema:
 * All output tuple's attributes will be auto completed by the same input tuple attribute names
-* Automatic follow redirection will be supported
+
+# Error Handling:
+There is an optional error output port 
+* The error output port allows any input attribute to be included, additionally the error "message" and "status" 
+
