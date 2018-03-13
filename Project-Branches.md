@@ -8,3 +8,5 @@ Current Branches:
 - V2.1.y - targeted for FP for Streams 4.2.1 - globalization work and actual code base from master branch
 - V2.2.0_m - targeted for FP for Streams version > 4.2.1
 - streams_3.2.1 - targeted for Streams 3.2.1.x
+
+Feature development branches should be named as : develop_<feature name>
