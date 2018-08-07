@@ -1,6 +1,6 @@
 We followed the guidelines as documented here. https://github.com/IBMStreams/administration/wiki/Toolkit-Branching-Guidelines-to-support-Streams-3.2.2-Beta
 
-Current Branches:
+### Current Branches
 
 - Master - Target for next official release for Inet toolkit
 - v2.9.x_m - release branch for release 2.9.x and the targeted Streams product releases
