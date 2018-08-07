@@ -11,7 +11,7 @@
 * gh-pages - contains the toolkit documentation.
 
 # Workflow
-Use feature development branches and bugfix branches to develop new features or bug fixes. ( dev_xxx, feature_xxx or fix_xxx ) The recommended workflow is [Git Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow). When ready, submit a pull request against the target branch (master).
+Use feature development branches and bugfix branches to develop new features or bug fixes. ( `dev_xxx`, `feature_xxx` or `fix_xxx` ) The recommended workflow is [Git Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow). When ready, submit a pull request against the target branch (master).
 
 **Please ensure that the branch is deleted once merged.**
 
